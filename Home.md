@@ -1,7 +1,5 @@
-Welcome to the activity-streams wiki!
+# Activity Stream Architecture
+![Architecture](https://www.gliffy.com/go/share/image/sn8patsvxad2ij3pb17k.png?utm_medium=live-embed&utm_source=custom)
 
-Here's a graph for you:
-
-<iframe src="https://sql.telemetry.mozilla.org:443/embed/query/309/visualization/513?api_key=04327f8d8159ac9911af29936b2fae753983abcb"
-         width="720" height="391"></iframe>
+Activity Stream is a Firefox add-on 
 
