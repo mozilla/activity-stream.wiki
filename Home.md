@@ -1,5 +1,11 @@
 # Activity Stream Architecture
 ![Architecture](https://www.gliffy.com/go/share/image/sn8patsvxad2ij3pb17k.png?utm_medium=live-embed&utm_source=custom)
 
-Activity Stream is a [Firefox add-on](https://developer.mozilla.org/en-US/Add-ons/SDK) 
+Activity Stream is a [Firefox add-on](https://developer.mozilla.org/en-US/Add-ons/SDK) implemented using the [Addon SDK](https://developer.mozilla.org/en-US/Add-ons/SDK) to replace the about:newtab page in Firefox.  
+
+The Activity Stream [content process(es)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts) are implemented using JavaScript and the [React UI Framework](https://facebook.github.io/react/), and is therefore very similar to a 'normal' JS based web application.  Firefox [Electrolysis](https://wiki.mozilla.org/Electrolysis) may create multiple content processes for any given session so that separate Firefox newtab pages running Activity Stream may be in separate processes.
+
+The Activity Stream content processes uses [message passing](https://developer.mozilla.org/en-US/Add-ons/SDK/Guides/Content_Scripts#Communicating_with_the_add-on) to communicate with Activity Stream's [add-on process](https://developer.mozilla.org/en-US/Add-ons/SDK/Guides/Two_Types_of_Scripts#Add-on_Code).
+
+The Activity Stream add-on process is responsible for managing and querying underlying Firefox data and sub-systems.  It contains several sub-systems.  The  queries the [Places Database](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/Places/Database) in order to fetch and format user's history and bookmarks.  It processes web sites the user visits to gather and store site summary 'cards'.  It interfaces to Firefox search sub-systems to support the Search interface.  It also contains 
 
